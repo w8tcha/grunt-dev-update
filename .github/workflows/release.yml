@@ -82,7 +82,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "${{ github.event.workflow_run.head_sha }}" \
             --title "v${{ steps.version.outputs.pkg_version }}" \
-            --generate-notes
+            --notes-file release-notes.md --generate-notes
 
       # Authenticates via OIDC using the job's id-token permission — no NPM_TOKEN secret needed.
       # Requires the "@w8tcha/bootbox" package to have this repo + workflow registered as a
