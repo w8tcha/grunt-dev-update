@@ -15,7 +15,7 @@ var keys = require("lodash/keys");
 var map = require("lodash/map");
 var npa = require("npm-package-arg");
 var semver = require("semver");
-const spawn = require("cross-spawn");
+const { spawnSync } = require("cross-spawn");
 
 //default spawn options
 var spawnOptions = {
@@ -129,7 +129,7 @@ module.exports = function (grunt) {
         spawnOptions.args = getSpawnArguments("outdated").concat(pkgNames);
         spawnOptions.opts = {};
 
-        const { error, stdout } = spawn.sync(
+        const { error, stdout } = spawnSync(
             "npm",
             spawnOptions.args,
             spawnOptions.opts
@@ -221,7 +221,7 @@ module.exports = function (grunt) {
             stdio: "inherit",
         };
 
-        const { error, stdout } = spawn.sync(
+        const { error, stdout } = spawnSync(
             "npm",
             spawnOptions.args,
             spawnOptions.opts
